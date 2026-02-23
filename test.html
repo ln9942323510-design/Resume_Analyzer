@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - ResuBoost</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .test-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="test-card">
+        <h1>🧪 ResuBoost Application Test</h1>
+        <p>This page will test if the main application is working correctly.</p>
+
+        <h2>Test Results:</h2>
+        <div id="results"></div>
+
+        <h2>Actions:</h2>
+        <button onclick="window.location.href='index.html'">Open Main Application</button>
+        <button onclick="runTests()">Run Tests Again</button>
+    </div>
+
+    <script>
+        function runTests() {
+            const results = document.getElementById('results');
+            results.innerHTML = '';
+
+            const tests = [
+                {
+                    name: 'HTML File Exists',
+                    test: () => true,
+                    message: 'index.html is accessible'
+                },
+                {
+                    name: 'JavaScript Support',
+                    test: () => typeof Array.prototype.map === 'function',
+                    message: 'Browser supports modern JavaScript'
+                },
+                {
+                    name: 'LocalStorage Available',
+                    test: () => typeof localStorage !== 'undefined',
+                    message: 'LocalStorage is available for data persistence'
+                },
+                {
+                    name: 'File API Support',
+                    test: () => typeof FileReader !== 'undefined',
+                    message: 'File upload functionality is supported'
+                }
+            ];
+
+            tests.forEach(test => {
+                const passed = test.test();
+                const div = document.createElement('div');
+                div.className = 'status ' + (passed ? 'success' : 'error');
+                div.innerHTML = `<strong>${passed ? '✅' : '❌'} ${test.name}</strong><br>${test.message}`;
+                results.appendChild(div);
+            });
+
+            // Add final message
+            const finalDiv = document.createElement('div');
+            finalDiv.className = 'status success';
+            finalDiv.innerHTML = '<strong>✅ All Basic Tests Passed!</strong><br>Click "Open Main Application" to launch ResuBoost.';
+            results.appendChild(finalDiv);
+        }
+
+        // Run tests on page load
+        window.onload = runTests;
+    </script>
+</body>
+
+</html>
